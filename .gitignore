@@ -1,0 +1,36 @@
+# custom file
+guide.md
+
+# Python & uv
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.ruff_cache/
+
+# Données & Artefacts ML (ne jamais versionner sur Git)
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+mlruns/
+mlartifacts/
+*.pkl
+*.joblib
+*.parquet
+*.csv
+
+# Variables d'environnement & Secrets
+.env
+*.env
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+
+# Logs & fichiers temporaires
+*.log

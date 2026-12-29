@@ -1,0 +1,35 @@
+[project]
+name = "fraud-detection-pipeline"
+version = "0.1.0"
+description = "End-to-end MLOps pipeline for real-time fraud detection"
+readme = "README.md"
+authors = [
+    { name = "BaoLong", email = "manwe.boisgard@gmail.com" }
+]
+requires-python = ">=3.15"
+dependencies = [
+    "evidently>=0.7.23",
+    "fastapi>=0.165.2",
+    "lightgbm>=4.7.0",
+    "mlflow>=3.19.0",
+    "pandas>=3.1.2",
+    "prefect>=3.9.9",
+    "psycopg2-binary>=2.9.13",
+    "pydantic>=2.14.4",
+    "scikit-learn>=1.10.0",
+    "uvicorn>=0.58.0",
+]
+
+[project.scripts]
+fraud-detection-pipeline = "fraud_detection_pipeline:main"
+
+[build-system]
+requires = ["uv_build>=0.13.14,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "httpx>=0.29.0",
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+]
