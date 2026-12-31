@@ -9,6 +9,7 @@ DATA_DIR = Path("data/processed")
 MLFLOW_TRACKING_URI = "http://localhost:5000"
 EXPERIMENT_NAME = "fraud-detection"
 MODEL_NAME = "fraud-detector-lgbm"
+THRESHOLD = 0.5
 
 
 def train() :
@@ -45,7 +46,7 @@ def train() :
         model.fit(X_train, y_train)
 
         y_proba = model.predict_proba(X_val)[:, 1]
-        y_pred = (y_proba >= 0.5).astype(int)
+        y_pred = (y_proba >= THRESHOLD).astype(int)
 
         metrics = {
             "pr_auc": average_precision_score(y_val, y_proba),
