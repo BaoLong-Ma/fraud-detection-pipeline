@@ -2,6 +2,7 @@ from pathlib import Path
 import lightgbm as lgb
 import mlflow
 import mlflow.lightgbm
+from mlflow import MlflowClient
 import pandas as pd
 from sklearn.metrics import average_precision_score, f1_score, precision_score, recall_score, roc_auc_score
 
@@ -38,6 +39,7 @@ def train() :
 
     mlflow.set_tracking_uri(MLFLOW_TRACKING_URI)
     mlflow.set_experiment(EXPERIMENT_NAME)
+    client = MlflowClient()
 
     with mlflow.start_run(run_name="lgbm-baseline"):
         mlflow.log_params(params)
@@ -58,11 +60,17 @@ def train() :
 
         mlflow.log_metrics(metrics)
 
-        mlflow.lightgbm.log_model(
+        model_info = mlflow.lightgbm.log_model(
             lgb_model=model,
             artifact_path="model",
             registered_model_name=MODEL_NAME,
             input_example=X_val.iloc[:5],
+        )
+
+        client.set_registered_model_alias(
+            name=MODEL_NAME,
+            alias="champion",
+            version=model_info.registered_model_version,
         )
 
         print("Metrics of the reference dataset :")
