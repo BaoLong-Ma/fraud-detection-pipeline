@@ -1,6 +1,5 @@
 from pydantic import BaseModel, Field, field_validator
 
-
 class TransactionInput(BaseModel):
     V1: float
     V2: float

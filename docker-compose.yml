@@ -2,12 +2,10 @@ services:
   postgres:
     image: postgres:16-alpine
     container_name: fraud-postgres
-    environment:
-      POSTGRES_USER: mlops
-      POSTGRES_PASSWORD: mlops_password
-      POSTGRES_DB: postgres
+    env_file:
+      - .env
     ports:
-      - "5432:5432"
+      - "${POSTGRES_PORT:-5432}:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
       - ./infra/init-db.sql:/docker-entrypoint-initdb.d/init-db.sql:ro
@@ -26,11 +24,13 @@ services:
     depends_on:
       postgres:
         condition: service_healthy
+    env_file:
+      - .env
     environment:
-      MLFLOW_BACKEND_STORE_URI: postgresql://mlops:mlops_password@postgres:5432/mlflow
+      MLFLOW_BACKEND_STORE_URI: postgresql://${POSTGRES_USER:-mlops}:${POSTGRES_PASSWORD:-mlops_password}@postgres:5432/mlflow
     command: >
       mlflow server
-      --backend-store-uri postgresql://mlops:mlops_password@postgres:5432/mlflow
+      --backend-store-uri postgresql://${POSTGRES_USER:-mlops}:${POSTGRES_PASSWORD:-mlops_password}@postgres:5432/mlflow
       --artifacts-destination /mlartifacts
       --serve-artifacts
       --host 0.0.0.0
@@ -46,9 +46,11 @@ services:
     depends_on:
       postgres:
         condition: service_healthy
+    env_file:
+      - .env
     environment:
-      GF_SECURITY_ADMIN_USER: admin
-      GF_SECURITY_ADMIN_PASSWORD: admin_password
+      GF_SECURITY_ADMIN_USER: ${GF_SECURITY_ADMIN_USER:-admin}
+      GF_SECURITY_ADMIN_PASSWORD: ${GF_SECURITY_ADMIN_PASSWORD:-admin_password}
     ports:
       - "3000:3000"
     volumes:

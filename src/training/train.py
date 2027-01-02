@@ -1,4 +1,6 @@
+import os
 from pathlib import Path
+from dotenv import load_dotenv
 import lightgbm as lgb
 import mlflow
 import mlflow.lightgbm
@@ -6,8 +8,10 @@ from mlflow import MlflowClient
 import pandas as pd
 from sklearn.metrics import average_precision_score, f1_score, precision_score, recall_score, roc_auc_score
 
+load_dotenv()
+
 DATA_DIR = Path("data/processed")
-MLFLOW_TRACKING_URI = "http://localhost:5000"
+MLFLOW_TRACKING_URI = os.getenv("MLFLOW_TRACKING_URI", "http://localhost:5000")
 EXPERIMENT_NAME = "fraud-detection"
 MODEL_NAME = "fraud-detector-lgbm"
 THRESHOLD = 0.5
